@@ -1,0 +1,191 @@
+.shrine-illustration {
+  position: relative;
+  min-width: 0;
+  min-height: 680px;
+  overflow: hidden;
+  background: #eac6a0;
+}
+
+.shrine-illustration svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.shrine-scene .scene-sky {
+  fill: url(#scene-sky);
+}
+
+.shrine-scene .scene-sun {
+  fill: url(#scene-sun);
+}
+
+.shrine-scene .scene-hill-far {
+  fill: #b88070;
+}
+
+.shrine-scene .scene-hill-near {
+  fill: #80665b;
+}
+
+.shrine-scene .shrine-wood {
+  fill: #4a332d;
+}
+
+.shrine-scene .shrine-wood-light {
+  fill: #68443a;
+}
+
+.shrine-scene .shrine-roof {
+  fill: #37302e;
+}
+
+.shrine-scene .shrine-gold {
+  fill: #c89b5d;
+}
+
+.shrine-scene .torii-red {
+  fill: #a63e32;
+  stroke: #71342d;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.shrine-scene .torii-shadow {
+  fill: #7d332c;
+}
+
+.shrine-scene .scene-line {
+  fill: none;
+  stroke: #d6bd91;
+  stroke-linecap: round;
+}
+
+.shrine-scene .lantern-body {
+  fill: #665046;
+  stroke: #403633;
+  stroke-width: 3;
+}
+
+.shrine-scene .lantern-window {
+  fill: url(#lantern-light);
+  stroke: #b9864e;
+  stroke-width: 2;
+}
+
+.shrine-scene .plum-branch {
+  fill: none;
+  stroke: #493831;
+  stroke-linecap: round;
+  stroke-width: 8;
+}
+
+.shrine-scene .plum-blossom {
+  fill: #d99a91;
+  stroke: #923f37;
+  stroke-width: 1.5;
+}
+
+.shrine-scene .scene-stone {
+  fill: #82736a;
+  stroke: #5c514b;
+  stroke-width: 3;
+}
+
+.shrine-scene .bell-rope {
+  fill: none;
+  stroke: #c49a5e;
+  stroke-linecap: round;
+  stroke-width: 11;
+}
+
+.shrine-scene .bell-twist {
+  fill: none;
+  stroke: #f2d39a;
+  stroke-width: 3;
+}
+
+.shrine-scene .bell-metal {
+  fill: url(#bell-metal);
+  stroke: #705333;
+  stroke-width: 3;
+}
+
+.shrine-scene .box-wood {
+  fill: #704333;
+  stroke: #3f2d27;
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.shrine-scene .box-inlay {
+  fill: none;
+  stroke: #d5aa6d;
+  stroke-width: 4;
+}
+
+.shrine-scene .fortune-stick-shape {
+  fill: url(#stick-wood);
+  stroke: #725032;
+  stroke-width: 2;
+}
+
+.shrine-scene .scene-label {
+  fill: #f2d9a9;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.shrine-scene .scene-shadow {
+  fill: rgb(39 31 28 / 25%);
+}
+
+#bell-group {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+}
+
+#fortune-stick {
+  opacity: 0;
+  transform: translateY(40px) rotate(7deg);
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+#fortune-stick.is-rising {
+  animation: stick-rise 760ms cubic-bezier(.16, .84, .35, 1.15) both;
+}
+
+.game-stage[data-stage="drawn"] #fortune-stick,
+.game-stage[data-stage="revealed"] #fortune-stick {
+  opacity: 1;
+  transform: translateY(0) rotate(3deg);
+}
+
+#fortune-box.is-shaking {
+  animation: box-shake 560ms cubic-bezier(.36, .07, .19, .97);
+  transform-box: fill-box;
+  transform-origin: center bottom;
+}
+
+#bell-group.is-ringing {
+  animation: bell-sway 1.2s ease-in-out 2;
+}
+
+.game-stage[data-stage="revealed"] .shrine-scene {
+  filter: saturate(.82) brightness(.93);
+}
+
+@media (max-width: 760px) {
+  .shrine-illustration {
+    min-height: 0;
+    height: clamp(360px, 95vw, 430px);
+  }
+
+  .shrine-illustration svg {
+    object-fit: cover;
+  }
+}
