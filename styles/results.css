@@ -1,0 +1,205 @@
+.result-panel {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  text-align: center;
+}
+
+.fortune-paper {
+  overflow: hidden;
+  border: 1px solid #c9b797;
+  border-radius: 6px;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 4px, rgb(95 78 46 / 2%) 5px 6px),
+    var(--paper);
+  box-shadow: 0 14px 34px rgb(37 28 25 / 15%);
+  transform-origin: top center;
+}
+
+.fortune-paper.is-opening {
+  animation: paper-unroll 680ms cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.paper-topline,
+.paper-bottomline {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 15px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.07em;
+}
+
+.paper-topline {
+  min-height: 43px;
+  border-bottom: 1px solid var(--line);
+}
+
+.paper-content {
+  padding: 17px clamp(14px, 3vw, 25px) 15px;
+}
+
+.result-kicker {
+  margin: 0;
+  color: #76695f;
+  font-size: 10px;
+  letter-spacing: 0.09em;
+}
+
+.fortune-grade {
+  margin: 0;
+  color: var(--fortune-accent);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(44px, 8vw, 58px);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.fortune-name {
+  margin: 4px 0 8px;
+  color: #4b3b34;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(19px, 3vw, 24px);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  line-height: 1.4;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.fortune-message {
+  margin: 0 auto 13px;
+  color: #4a4038;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 13px;
+  letter-spacing: 0.025em;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.fortune-action {
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border: 1px solid #e5d7c1;
+  border-radius: 4px;
+  background: #f6f0e5;
+}
+
+.section-label {
+  margin: 0 0 4px;
+  color: #76695f;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+
+#fortune-action {
+  margin: 0;
+  color: #493a33;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.fortune-readings h4 {
+  margin: 0 0 6px;
+  color: #4e4038;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+}
+
+.reading-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.reading-item {
+  min-width: 0;
+  padding: 7px 8px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: rgb(255 255 255 / 72%);
+}
+
+.reading-item h5 {
+  margin: 0 0 2px;
+  color: var(--fortune-accent);
+  font-size: 10px;
+}
+
+.reading-item p {
+  margin: 0;
+  color: #493f38;
+  font-size: 11px;
+  line-height: 1.55;
+}
+
+.fortune-disclaimer {
+  margin: 11px 0 0;
+  color: #786b60;
+  font-size: 9px;
+  line-height: 1.6;
+}
+
+.result-actions {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  margin-top: 15px;
+}
+
+.share-button {
+  width: min(100%, 280px);
+}
+
+.text-button {
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.text-button:hover {
+  color: var(--red);
+}
+
+.share-feedback {
+  min-height: 18px;
+  margin: 5px 0 0;
+  color: var(--red-deep);
+  font-size: 10px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.paper-bottomline {
+  min-height: 36px;
+  justify-content: center;
+  border-top: 1px solid var(--line);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  text-align: center;
+}
+
+@media (max-width: 380px) {
+  .paper-content {
+    padding-right: 11px;
+    padding-left: 11px;
+  }
+
+  .reading-item {
+    padding: 8px;
+  }
+}

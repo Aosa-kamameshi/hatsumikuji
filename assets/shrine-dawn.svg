@@ -1,61 +1,144 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 760" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 960" preserveAspectRatio="xMidYMid slice">
   <defs>
-    <linearGradient id="sky" x1="600" y1="0" x2="600" y2="760" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#f6cda8"/>
-      <stop offset=".48" stop-color="#f4d8ba"/>
-      <stop offset="1" stop-color="#d9a77d"/>
+    <linearGradient id="scene-sky" x1="400" y1="0" x2="400" y2="960" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#f6dfc3"/>
+      <stop offset=".54" stop-color="#e8b99a"/>
+      <stop offset="1" stop-color="#8f6c60"/>
     </linearGradient>
-    <linearGradient id="sun" x1="600" y1="120" x2="600" y2="550" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#fff3cd"/>
-      <stop offset="1" stop-color="#e88e62"/>
+    <linearGradient id="scene-sun" x1="400" y1="138" x2="400" y2="508" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#fff5d8"/>
+      <stop offset="1" stop-color="#eaa06e"/>
     </linearGradient>
-    <linearGradient id="wood" x1="600" y1="400" x2="600" y2="760" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#59443b"/>
-      <stop offset="1" stop-color="#2e2927"/>
+    <linearGradient id="bell-metal" x1="371" y1="0" x2="426" y2="0" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8d7048"/>
+      <stop offset=".48" stop-color="#e4c57f"/>
+      <stop offset="1" stop-color="#947044"/>
     </linearGradient>
+    <linearGradient id="stick-wood" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#ab7944"/>
+      <stop offset=".5" stop-color="#f1d59d"/>
+      <stop offset="1" stop-color="#9d7040"/>
+    </linearGradient>
+    <linearGradient id="lantern-light" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#ffe2a6"/>
+      <stop offset="1" stop-color="#d99356"/>
+    </linearGradient>
+    <radialGradient id="sun-glow">
+      <stop stop-color="#fff0c9" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#fff0c9" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="soft-shadow" x="-30%" y="-30%" width="160%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="9"/>
+      <feOffset dy="8"/>
+      <feComponentTransfer>
+        <feFuncA type="linear" slope=".28"/>
+      </feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
   </defs>
-  <path fill="url(#sky)" d="M0 0h1200v760H0z"/>
-  <circle cx="600" cy="298" r="152" fill="url(#sun)" opacity=".92"/>
-  <circle cx="600" cy="298" r="184" stroke="#fff4dd" stroke-opacity=".23" stroke-width="2"/>
-  <path d="M0 430c151-74 269-70 411-1 119 58 206 57 328 8 179-72 283-63 461 27v296H0V430Z" fill="#b57f69" fill-opacity=".52"/>
-  <path d="M0 500c166-65 274-44 398 23 126 68 247 68 375 1 152-79 275-66 427 18v218H0V500Z" fill="#8d685d" fill-opacity=".6"/>
-  <path d="M0 596c174-50 330-42 457 22 107 54 196 58 308 1 143-73 279-63 435 1v140H0V596Z" fill="#5a514b" fill-opacity=".72"/>
-  <g fill="#fff2d6" opacity=".8">
-    <circle cx="168" cy="112" r="2"/><circle cx="312" cy="184" r="2.5"/><circle cx="952" cy="126" r="2"/>
-    <circle cx="1040" cy="222" r="2.5"/><circle cx="862" cy="86" r="1.5"/><circle cx="424" cy="98" r="1.5"/>
+
+  <g class="shrine-scene">
+    <path class="scene-sky" d="M0 0h800v960H0z"/>
+    <circle cx="401" cy="292" r="220" fill="url(#sun-glow)"/>
+    <circle class="scene-sun" cx="401" cy="292" r="112"/>
+    <path class="scene-hill-far" d="M0 425c125-86 215-85 324-18 84 51 149 53 239 4 89-48 158-42 237 10v257H0V425Z"/>
+    <path class="scene-hill-near" d="M0 516c111-46 215-42 312 19 88 55 171 58 266 9 78-40 149-35 222 10v228H0V516Z"/>
+
+    <g class="plum-branch">
+      <path d="M-23 193c83 8 124 48 170 107 34 43 56 65 93 79M91 254c-4-48 10-85 40-114M158 300c44-16 79-43 105-84M728 92c-48 45-68 99-63 153 4 44 31 79 80 104M704 186c-32-21-66-30-102-24M699 235c36-4 69-17 99-40"/>
+    </g>
+    <g class="plum-blossom">
+      <g transform="translate(126 140)"><circle cy="-9" r="7"/><circle cx="9" cy="-2" r="7"/><circle cx="6" cy="9" r="7"/><circle cx="-6" cy="9" r="7"/><circle cx="-9" cy="-2" r="7"/><circle r="3" fill="#e6bf77"/></g>
+      <g transform="translate(252 212)"><circle cy="-8" r="6"/><circle cx="8" cy="-2" r="6"/><circle cx="5" cy="7" r="6"/><circle cx="-5" cy="7" r="6"/><circle cx="-8" cy="-2" r="6"/><circle r="2.5" fill="#e6bf77"/></g>
+      <g transform="translate(746 139)"><circle cy="-9" r="7"/><circle cx="9" cy="-2" r="7"/><circle cx="6" cy="9" r="7"/><circle cx="-6" cy="9" r="7"/><circle cx="-9" cy="-2" r="7"/><circle r="3" fill="#e6bf77"/></g>
+      <g transform="translate(631 174)"><circle cy="-7" r="5"/><circle cx="7" cy="-1" r="5"/><circle cx="4" cy="6" r="5"/><circle cx="-4" cy="6" r="5"/><circle cx="-7" cy="-1" r="5"/><circle r="2" fill="#e6bf77"/></g>
+      <g transform="translate(202 309)"><circle cy="-7" r="5"/><circle cx="7" cy="-1" r="5"/><circle cx="4" cy="6" r="5"/><circle cx="-4" cy="6" r="5"/><circle cx="-7" cy="-1" r="5"/><circle r="2" fill="#e6bf77"/></g>
+      <g transform="translate(743 304)"><circle cy="-7" r="5"/><circle cx="7" cy="-1" r="5"/><circle cx="4" cy="6" r="5"/><circle cx="-4" cy="6" r="5"/><circle cx="-7" cy="-1" r="5"/><circle r="2" fill="#e6bf77"/></g>
+    </g>
+
+    <g id="shrine-building" filter="url(#soft-shadow)">
+      <path class="shrine-roof" d="m248 423 31-18 57-55 64-34 64 34 57 55 31 18-21 16-28-12-103-58-103 58-28 12-21-16Z"/>
+      <path class="shrine-roof" d="M382 352h36v-22h-36zM365 365h70v10h-70z"/>
+      <path class="shrine-wood-light" d="M302 433h196v123H302z"/>
+      <path class="shrine-wood" d="M287 421h226v21H287zM278 551h244v20H278z"/>
+      <path class="shrine-gold" d="M301 444h198v7H301z"/>
+      <path class="shrine-wood" d="M318 448h15v104h-15zM467 448h15v104h-15z"/>
+      <path class="scene-line" stroke-width="4" d="M347 468v70m24-70v70m24-70v70m24-70v70m24-70v70"/>
+      <path class="shrine-wood" d="M351 490h98v10h-98z"/>
+      <path class="shrine-gold" d="M373 456h54v6h-54z"/>
+      <path class="shrine-wood-light" d="M338 571h128v16H338z"/>
+      <path class="shrine-wood" d="M362 587h80v17h-80zM380 604h44v18h-44z"/>
+      <path class="shrine-gold" d="M381 484h38v54h-38z"/>
+      <path class="shrine-wood" d="M386 489h28v49h-28z"/>
+      <path class="scene-line" stroke-width="3" d="M400 490v47m-11-36h22m-22 12h22m-22 12h22"/>
+      <path class="shrine-wood" d="M292 430h9v126h-9zM499 430h9v126h-9z"/>
+    </g>
+
+    <path class="scene-shadow" d="M0 770c192-31 404-26 800-3v193H0z"/>
+    <path fill="#9d8b7b" d="m280 639 240 0 48 321H232z"/>
+    <path fill="#76665c" d="M309 670h182l10 27H300zM319 712h162l10 27H309zM329 754h142l10 27H319zM339 796h122l10 27H329zM349 838h102l9 27H339zM358 880h84l8 27h-99z"/>
+    <path class="scene-line" stroke-width="2" opacity=".55" d="M299 699h194m-184 42h174m-164 42h154m-144 42h134m-124 42h114"/>
+
+    <g class="lantern" transform="translate(123 543)">
+      <path class="lantern-body" d="m-42 6 42-19 42 19-9 10H-33z"/>
+      <path class="lantern-body" d="M-34 19h68l-7 12H-27z"/>
+      <path class="lantern-body" d="M-29 33h58v43h-58z"/>
+      <path class="lantern-window" d="M-17 39h34v31h-34z"/>
+      <path class="lantern-body" d="M-35 78h70v12h-70zM-25 91h50v26h-50zM-39 118h78v11h-78z"/>
+      <path class="scene-line" stroke-width="2" d="M-5 41v27m10-27v27"/>
+    </g>
+    <g class="lantern" transform="translate(677 543)">
+      <path class="lantern-body" d="m-42 6 42-19 42 19-9 10H-33z"/>
+      <path class="lantern-body" d="M-34 19h68l-7 12H-27z"/>
+      <path class="lantern-body" d="M-29 33h58v43h-58z"/>
+      <path class="lantern-window" d="M-17 39h34v31h-34z"/>
+      <path class="lantern-body" d="M-35 78h70v12h-70zM-25 91h50v26h-50zM-39 118h78v11h-78z"/>
+      <path class="scene-line" stroke-width="2" d="M-5 41v27m10-27v27"/>
+    </g>
+
+    <g id="bell-group">
+      <path class="bell-rope" d="M400 343v105"/>
+      <path class="bell-twist" stroke-dasharray="3 7" d="M396 349v91m8-91v91"/>
+      <path class="bell-rope" stroke-width="17" d="M379 446c11-10 31-10 42 0"/>
+      <path class="bell-metal" d="M381 457h38l5 31c2 15-8 26-24 26s-26-11-24-26l5-31Z"/>
+      <path fill="#59442d" d="M379 486h42v6h-42z"/>
+      <path class="bell-rope" stroke-width="5" d="M400 513v17"/>
+      <circle cx="400" cy="533" r="7" fill="#b98c51" stroke="#705333" stroke-width="2"/>
+    </g>
+
+    <g class="torii">
+      <path class="torii-red" d="M149 283c191-42 311-42 502 0l-7 39c-188-37-300-37-488 0l-7-39Z"/>
+      <path class="torii-shadow" d="M153 319c190-37 304-37 494 0l-6 13c-185-31-297-31-482 0l-6-13Z"/>
+      <path class="torii-red" d="M205 348c131-19 259-19 390 0l-8 28c-126-15-248-15-374 0l-8-28Z"/>
+      <path class="torii-red" d="M236 354h42v381h-42zM522 354h42v381h-42z"/>
+      <path class="torii-shadow" d="M236 354h11v381h-11zM553 354h11v381h-11z"/>
+      <path class="torii-red" d="M214 477h431v34H214z"/>
+      <path class="torii-shadow" d="M214 504h431v10H214z"/>
+      <path class="torii-red" d="M224 730h66v17h-66zM510 730h66v17h-66z"/>
+      <path class="torii-red" d="M216 282h20v42h-20zM564 282h20v42h-20z"/>
+    </g>
+
+    <g id="fortune-box" filter="url(#soft-shadow)">
+      <path class="box-wood" d="m321 730 81-24 81 24-81 28-81-28Z"/>
+      <path class="box-wood" d="M321 730v75l81 31v-78l-81-28Z"/>
+      <path class="box-wood" d="m402 758 81-28v75l-81 31v-78Z"/>
+      <path fill="#392923" d="m371 727 31-9 31 9-31 10-31-10Z"/>
+      <path class="box-inlay" d="M339 747v48l49 19m29-54 49-17v48l-49 19"/>
+      <text class="scene-label" x="397" y="785" text-anchor="middle">縁</text>
+      <path fill="#a87a4f" d="M353 720h98l-8 10h-82z"/>
+    </g>
+
+    <g id="fortune-stick">
+      <path class="fortune-stick-shape" d="M437 760h24v-139l-12-19-12 19v139Z"/>
+      <text id="fortune-number" x="449" y="664" text-anchor="middle" fill="#5b3e2e" font-family="serif" font-size="17" font-weight="700" writing-mode="vertical-rl"></text>
+    </g>
+
+    <g fill="#f3d9aa" opacity=".78">
+      <circle cx="77" cy="390" r="3"/><circle cx="718" cy="401" r="3"/><circle cx="108" cy="465" r="2"/>
+      <circle cx="713" cy="463" r="2"/><circle cx="171" cy="217" r="2"/><circle cx="629" cy="269" r="2"/>
+    </g>
   </g>
-  <g fill="#a54135">
-    <path d="M336 382h528l-18 25H354l-18-25Z"/>
-    <path d="M372 416h456l-14 17H386l-14-17Z"/>
-    <path d="M405 401h31v202h-31zM764 401h31v202h-31z"/>
-    <path d="M354 362c11-15 32-24 57-24h378c25 0 46 9 57 24l-21 17H375l-21-17Z"/>
-  </g>
-  <path d="M393 618h414v21H393z" fill="#443431"/>
-  <g fill="url(#wood)">
-    <path d="m465 529 135-76 135 76v121H465V529Z"/>
-    <path d="m437 529 163-92 163 92-26 13-137-76-137 76-26-13Z"/>
-    <path d="M448 514h304v20H448z"/>
-    <path d="M484 544h232v95H484z"/>
-  </g>
-  <g fill="#c59b67">
-    <path d="M582 569h36v70h-36z"/>
-    <path d="M548 568h22v71h-22zM630 568h22v71h-22z"/>
-  </g>
-  <path d="M473 650h254v11H473z" fill="#352c29"/>
-  <g fill="#f1bc86" opacity=".72">
-    <circle cx="134" cy="545" r="5"/><circle cx="165" cy="525" r="4"/><circle cx="192" cy="552" r="5"/>
-    <circle cx="1018" cy="514" r="5"/><circle cx="1052" cy="536" r="4"/><circle cx="1080" cy="508" r="5"/>
-    <circle cx="244" cy="614" r="4"/><circle cx="964" cy="620" r="4"/>
-  </g>
-  <g stroke="#59443b" stroke-linecap="round" stroke-width="8">
-    <path d="M146 600c33-57 67-77 108-91M168 568c-5-42-21-70-48-93M196 544c21-36 49-54 81-62"/>
-    <path d="M1054 604c-33-57-67-77-108-91M1032 572c5-42 21-70 48-93M1004 548c-21-36-49-54-81-62"/>
-  </g>
-  <g fill="#bd5c53">
-    <circle cx="128" cy="476" r="12"/><circle cx="146" cy="491" r="10"/><circle cx="118" cy="507" r="9"/>
-    <circle cx="262" cy="479" r="11"/><circle cx="278" cy="494" r="9"/><circle cx="247" cy="499" r="8"/>
-    <circle cx="1072" cy="480" r="12"/><circle cx="1054" cy="495" r="10"/><circle cx="1082" cy="511" r="9"/>
-    <circle cx="938" cy="483" r="11"/><circle cx="922" cy="498" r="9"/><circle cx="953" cy="503" r="8"/>
-  </g>
-  <path d="M0 668c175-25 318-15 449 9 155 28 299 26 449-4 109-21 198-23 302-8v95H0v-92Z" fill="#392f2c" fill-opacity=".84"/>
 </svg>
