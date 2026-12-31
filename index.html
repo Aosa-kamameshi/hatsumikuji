@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#292524">
+    <meta name="description" content="縁をつなぎ、心がひびく一年に。ひとつずつ儀式を進めて引く、初みくじ。">
+    <title>初みくじ — 縁をつなぐ初春の運だめし</title>
+    <link rel="icon" href="assets/shrine-dawn.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="./" aria-label="初みくじ ホーム">
+          <span class="brand-mark" aria-hidden="true">結</span>
+          <span class="brand-name">初みくじ</span>
+        </a>
+        <div class="header-meta">
+          <span class="edition">2027 NEW YEAR</span>
+          <span class="header-date" id="today-date"></span>
+        </div>
+      </header>
+
+      <main>
+        <section class="intro" aria-labelledby="page-title">
+          <p class="eyebrow"><span aria-hidden="true">✳</span> A LITTLE RITUAL FOR A NEW YEAR</p>
+          <h1 id="page-title">縁をつないで、<em>心がひびく一年に。</em></h1>
+          <p class="intro-copy">鈴を鳴らし、願いを込めて、くじをひとつ。<br>少しずつ進む初詣のあとに、あなたの縁がひらきます。</p>
+        </section>
+
+        <section class="game-stage" id="game-stage" data-stage="welcome" aria-label="初みくじの儀式">
+          <div class="stage-world" aria-hidden="true">
+            <img class="shrine-art" src="assets/shrine-dawn.svg" alt="">
+            <div class="sky-glow"></div>
+            <div class="petal petal-one"></div>
+            <div class="petal petal-two"></div>
+            <div class="petal petal-three"></div>
+            <div class="petal petal-four"></div>
+            <div class="lantern lantern-left"><span></span></div>
+            <div class="lantern lantern-right"><span></span></div>
+
+            <div class="bell-rig">
+              <span class="bell-rope"></span>
+              <span class="bell-braid"></span>
+              <span class="bell-knot"></span>
+              <span class="suzu-bell"></span>
+              <span class="bell-wave bell-wave-one"></span>
+              <span class="bell-wave bell-wave-two"></span>
+            </div>
+
+            <div class="fortune-box" id="fortune-box">
+              <span class="box-lid"></span>
+              <span class="box-front"><b>縁</b></span>
+              <span class="box-side"></span>
+              <span class="box-base"></span>
+            </div>
+
+            <div class="fortune-stick" id="fortune-stick">
+              <span class="stick-number" id="stick-number"></span>
+              <span class="stick-tip"></span>
+            </div>
+          </div>
+
+          <div class="stage-content">
+            <nav class="ritual-progress" id="ritual-progress" aria-label="おみくじの進行" hidden>
+              <ol>
+                <li data-step="1"><span>01</span><b>鈴</b></li>
+                <li data-step="2"><span>02</span><b>箱</b></li>
+                <li data-step="3"><span>03</span><b>くじ</b></li>
+                <li data-step="4"><span>04</span><b>縁</b></li>
+              </ol>
+            </nav>
+
+            <div class="stage-heading">
+              <p class="stage-overline" id="stage-overline">HATSUMIKUJI / 01</p>
+              <h2 id="stage-title">初詣の支度はできましたか？</h2>
+              <p class="stage-description" id="stage-description">鳥居をくぐって、今年の縁を迎えにいきましょう。</p>
+            </div>
+
+            <div class="stage-controls">
+              <section class="step-panel" data-panel="welcome">
+                <p class="panel-note">所要時間は約15秒。音は鳴りません。</p>
+                <button class="primary-button" id="start-button" type="button">
+                  <span>鳥居をくぐる</span><span class="button-arrow" aria-hidden="true">→</span>
+                </button>
+              </section>
+
+              <section class="step-panel" data-panel="prayer" hidden>
+                <p class="panel-note">鈴を鳴らして、心に浮かんだ願いをひとつ。</p>
+                <button class="primary-button" id="bell-button" type="button">
+                  <span>鈴を鳴らす</span><span class="button-arrow" aria-hidden="true">↗</span>
+                </button>
+              </section>
+
+              <section class="step-panel" data-panel="chiming" hidden>
+                <p class="panel-note">鈴の余韻に、願いをそっと結んでいます…</p>
+                <span class="waiting-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+              </section>
+
+              <section class="step-panel" data-panel="box" hidden>
+                <p class="panel-note">おみくじ箱を振って、縁の一本を選びます。</p>
+                <button class="primary-button" id="shake-button" type="button">
+                  <span>箱を振る</span><span class="button-arrow" aria-hidden="true">↻</span>
+                </button>
+              </section>
+
+              <section class="step-panel" data-panel="shaking" hidden>
+                <p class="panel-note">からん、ころん…願いと縁が混ざり合っています。</p>
+                <span class="waiting-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+              </section>
+
+              <section class="step-panel" data-panel="drawn" hidden>
+                <p class="panel-note">一本、たしかに選ばれました。</p>
+                <button class="primary-button" id="open-button" type="button">
+                  <span>くじをひらく</span><span class="button-arrow" aria-hidden="true">↓</span>
+                </button>
+              </section>
+
+              <section class="step-panel result-panel" data-panel="revealed" hidden>
+                <article class="fortune-paper" id="fortune-paper" aria-labelledby="fortune-name">
+                  <div class="paper-topline">
+                    <span>初春のご縁みくじ</span>
+                    <span class="paper-seal" aria-hidden="true">結</span>
+                    <span id="result-date"></span>
+                  </div>
+                  <div class="paper-content">
+                    <svg class="result-knot" viewBox="0 0 120 72" aria-hidden="true">
+                      <path class="knot-path knot-path-back" d="M12 36 C12 15 43 15 60 36 C77 57 108 57 108 36" />
+                      <path class="knot-path knot-path-front" d="M12 36 C12 57 43 57 60 36 C77 15 108 15 108 36" />
+                      <circle class="knot-center" cx="60" cy="36" r="4" />
+                    </svg>
+                    <p class="result-kicker">あなたに届いた一枚</p>
+                    <h3 class="fortune-name" id="fortune-name"></h3>
+                    <p class="fortune-message" id="fortune-message"></p>
+                    <div class="fortune-details" id="fortune-details"></div>
+                    <p class="fortune-action"><span>今年の小さなきっかけ</span><strong id="fortune-action"></strong></p>
+                    <div class="lucky-row">
+                      <p><span>縁カラー</span><strong id="lucky-color"></strong></p>
+                      <p><span>縁ナンバー</span><strong id="lucky-number"></strong></p>
+                    </div>
+                    <div class="result-actions">
+                      <button class="primary-button share-button" id="share-button" type="button">
+                        <span>この結果をシェア</span><span class="button-arrow" aria-hidden="true">↗</span>
+                      </button>
+                      <button class="text-button" id="reset-button" type="button">もう一度、最初から</button>
+                    </div>
+                    <p class="share-feedback" id="share-feedback" role="status"></p>
+                  </div>
+                  <div class="paper-bottomline">あなたの縁が、やさしくひびきますように。</div>
+                </article>
+              </section>
+            </div>
+
+            <p class="stage-status" id="stage-status" role="status" aria-live="polite"></p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>初みくじ</span><span aria-hidden="true">・</span>
+        <span>結果は新年を楽しむためのものです</span>
+      </footer>
+    </div>
+  </body>
+</html>

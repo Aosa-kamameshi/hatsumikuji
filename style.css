@@ -1,0 +1,1201 @@
+:root {
+  color-scheme: light;
+  --paper: #fbf5e9;
+  --paper-dark: #eee2d0;
+  --ink: #292524;
+  --muted: #76695f;
+  --red: #a63d32;
+  --red-deep: #7d302a;
+  --gold: #c9a16a;
+  --line: #dfd1bd;
+  font-family: "Yu Gothic", "Hiragino Kaku Gothic ProN", Meiryo, sans-serif;
+  color: var(--ink);
+  background: #292524;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(ellipse at 50% 0, rgb(184 123 82 / 22%), transparent 48rem),
+    #292524;
+}
+
+button,
+a {
+  font: inherit;
+}
+
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid #e6bd77;
+  outline-offset: 4px;
+}
+
+.page-shell {
+  width: min(100% - 48px, 1100px);
+  margin: 0 auto;
+}
+
+.site-header {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid rgb(255 242 219 / 14%);
+  color: #fff6e8;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.brand-mark {
+  display: grid;
+  width: 35px;
+  height: 35px;
+  place-items: center;
+  border: 1px solid #dcb886;
+  border-radius: 50%;
+  color: #e4c28e;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 15px;
+}
+
+.brand-name {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+
+.header-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+  color: #ddc7ad;
+}
+
+.edition {
+  font-size: 9px;
+  letter-spacing: 0.2em;
+}
+
+.header-date {
+  color: #b7a89a;
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.intro {
+  padding: 46px 0 34px;
+  color: #fff6e8;
+  text-align: center;
+}
+
+.eyebrow {
+  margin: 0 0 11px;
+  color: #d7ad75;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+}
+
+.eyebrow span {
+  margin-right: 7px;
+  font-size: 13px;
+}
+
+h1 {
+  margin: 0;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(26px, 3.8vw, 39px);
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  line-height: 1.5;
+}
+
+h1 em {
+  color: #e6bd87;
+  font-style: normal;
+}
+
+.intro-copy {
+  margin: 13px 0 0;
+  color: #d1c1b2;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 12px;
+  letter-spacing: 0.07em;
+  line-height: 1.9;
+}
+
+.game-stage {
+  position: relative;
+  isolation: isolate;
+  min-height: 690px;
+  overflow: hidden;
+  border: 1px solid rgb(255 247 232 / 35%);
+  border-radius: 8px;
+  background:
+    linear-gradient(180deg, #ead5bd 0%, #dcae8d 46%, #5a4944 100%);
+  box-shadow: 0 28px 80px rgb(0 0 0 / 27%);
+}
+
+.game-stage[data-stage="revealed"] {
+  min-height: 900px;
+}
+
+.stage-world {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(180deg, #ead6bf 0%, #d7a987 55%, #463936 100%);
+}
+
+.stage-world::after {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(180deg, rgb(40 32 30 / 6%) 0%, transparent 35%, rgb(38 32 29 / 25%) 100%),
+    linear-gradient(90deg, rgb(52 37 32 / 13%), transparent 28%, transparent 72%, rgb(52 37 32 / 13%));
+  content: "";
+}
+
+.shrine-art {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center bottom;
+  opacity: 0.95;
+  transform: scale(1.015);
+  transition: opacity 800ms ease, transform 1800ms ease;
+}
+
+.game-stage[data-stage="revealed"] .shrine-art {
+  opacity: 0.38;
+  transform: scale(1.07);
+}
+
+.sky-glow {
+  position: absolute;
+  top: 9%;
+  left: 50%;
+  width: min(52vw, 420px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(255 233 190 / 16%);
+  filter: blur(34px);
+  transform: translateX(-50%);
+  animation: glow-breathe 5s ease-in-out infinite alternate;
+}
+
+.petal {
+  position: absolute;
+  z-index: 1;
+  top: -20px;
+  width: 12px;
+  height: 8px;
+  border: 1px solid rgb(255 236 215 / 60%);
+  border-radius: 80% 10% 80% 10%;
+  background: linear-gradient(135deg, #f8d3c4, #c96e62);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.petal-one {
+  left: 14%;
+  animation: petal-fall 10s 1s linear infinite;
+}
+
+.petal-two {
+  left: 35%;
+  animation: petal-fall 12s 4s linear infinite;
+}
+
+.petal-three {
+  right: 28%;
+  animation: petal-fall 11s 2s linear infinite;
+}
+
+.petal-four {
+  right: 12%;
+  animation: petal-fall 13s 6s linear infinite;
+}
+
+.lantern {
+  position: absolute;
+  z-index: 1;
+  top: 38%;
+  width: 35px;
+  height: 46px;
+  border: 1px solid rgb(74 47 39 / 65%);
+  border-radius: 9px 9px 13px 13px;
+  background: linear-gradient(90deg, #7a4039, #a95243 48%, #693b36);
+  box-shadow: 0 6px 12px rgb(37 25 22 / 20%);
+}
+
+.lantern::before,
+.lantern::after {
+  position: absolute;
+  left: 50%;
+  width: 42px;
+  height: 6px;
+  border: 1px solid #563a34;
+  border-radius: 50%;
+  background: #735044;
+  content: "";
+  transform: translateX(-50%);
+}
+
+.lantern::before {
+  top: -4px;
+}
+
+.lantern::after {
+  bottom: -3px;
+}
+
+.lantern span {
+  position: absolute;
+  inset: 8px 7px;
+  border: 1px solid rgb(255 228 179 / 48%);
+  border-radius: 50%;
+  background: #f0bf79;
+  box-shadow: 0 0 20px 8px rgb(255 193 112 / 32%);
+  animation: lantern-glow 2.8s ease-in-out infinite alternate;
+}
+
+.lantern-left {
+  left: 11%;
+}
+
+.lantern-right {
+  right: 11%;
+  animation-delay: 600ms;
+}
+
+.bell-rig {
+  position: absolute;
+  z-index: 2;
+  top: 13%;
+  left: 50%;
+  width: 90px;
+  height: 172px;
+  transform: translateX(-50%);
+  transform-origin: 50% 0;
+}
+
+.bell-rope {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 3px;
+  height: 104px;
+  border-radius: 4px;
+  background: repeating-linear-gradient(180deg, #bd8952 0 7px, #f1d29a 7px 10px);
+  box-shadow: 0 0 0 1px rgb(87 57 37 / 22%);
+  transform: translateX(-50%);
+}
+
+.bell-braid {
+  position: absolute;
+  top: 88px;
+  left: 50%;
+  width: 43px;
+  height: 18px;
+  border: 3px solid #b1814d;
+  border-radius: 50%;
+  transform: translateX(-50%);
+}
+
+.bell-knot {
+  position: absolute;
+  top: 97px;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  border: 2px solid #f1d29a;
+  border-radius: 50%;
+  background: #9c3d32;
+  transform: translateX(-50%);
+}
+
+.suzu-bell {
+  position: absolute;
+  top: 116px;
+  left: 50%;
+  width: 35px;
+  height: 43px;
+  border: 2px solid #80613d;
+  border-radius: 7px 7px 18px 18px;
+  background: linear-gradient(90deg, #ad8752, #f0d195 48%, #a67d49);
+  box-shadow: 0 8px 15px rgb(62 40 29 / 24%);
+  transform: translateX(-50%);
+}
+
+.suzu-bell::before {
+  position: absolute;
+  right: 5px;
+  bottom: 7px;
+  left: 5px;
+  height: 2px;
+  border-radius: 50%;
+  background: #735437;
+  content: "";
+}
+
+.bell-wave {
+  position: absolute;
+  top: 120px;
+  left: 50%;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #fff1d2;
+  border-radius: 50%;
+  opacity: 0;
+  transform: translate(-50%, 0) scale(0.5);
+}
+
+.game-stage[data-stage="chiming"] .bell-rig {
+  animation: bell-sway 900ms ease-in-out 2;
+}
+
+.game-stage[data-stage="chiming"] .bell-wave {
+  animation: bell-wave 900ms 2;
+}
+
+.game-stage[data-stage="chiming"] .bell-wave-two {
+  animation-delay: 300ms;
+}
+
+.fortune-box {
+  position: absolute;
+  z-index: 3;
+  bottom: 176px;
+  left: 50%;
+  width: 132px;
+  height: 82px;
+  filter: drop-shadow(0 15px 13px rgb(29 24 22 / 35%));
+  transform: translateX(-50%);
+}
+
+.box-front,
+.box-side,
+.box-lid,
+.box-base {
+  position: absolute;
+  display: grid;
+  place-items: center;
+}
+
+.box-front {
+  z-index: 2;
+  right: 10px;
+  bottom: 4px;
+  left: 10px;
+  height: 62px;
+  border: 2px solid #664435;
+  background: linear-gradient(145deg, #8e5038, #57382f);
+  color: #e5c28a;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 29px;
+  text-shadow: 0 2px 3px rgb(0 0 0 / 35%);
+}
+
+.box-front::before,
+.box-front::after {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  width: 1px;
+  background: rgb(230 194 138 / 38%);
+  content: "";
+}
+
+.box-front::before {
+  left: 10px;
+}
+
+.box-front::after {
+  right: 10px;
+}
+
+.box-side {
+  z-index: 1;
+  right: 0;
+  bottom: 10px;
+  width: 18px;
+  height: 56px;
+  background: #493129;
+  transform: skewY(-25deg);
+}
+
+.box-lid {
+  z-index: 3;
+  top: 7px;
+  left: 3px;
+  width: 126px;
+  height: 15px;
+  border: 2px solid #674436;
+  background: linear-gradient(#b07a4d, #81533c);
+  transform: skewY(-7deg);
+}
+
+.box-base {
+  z-index: 4;
+  right: 7px;
+  bottom: -1px;
+  left: 7px;
+  height: 7px;
+  background: #342722;
+}
+
+.game-stage[data-stage="shaking"] .fortune-box {
+  animation: box-shake 1.65s cubic-bezier(.36, .07, .19, .97);
+}
+
+.fortune-stick {
+  position: absolute;
+  z-index: 2;
+  bottom: 250px;
+  left: 50%;
+  width: 17px;
+  height: 114px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #654734;
+  background: linear-gradient(90deg, #b27b48, #f1d59d 48%, #aa7542);
+  box-shadow: 0 3px 8px rgb(35 25 22 / 25%);
+  color: #563a30;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 9px;
+  font-weight: 700;
+  opacity: 0;
+  transform: translate(-50%, 120px) rotate(7deg);
+}
+
+.stick-number {
+  position: absolute;
+  top: 16px;
+  writing-mode: vertical-rl;
+}
+
+.stick-tip {
+  position: absolute;
+  top: -5px;
+  left: 3px;
+  width: 9px;
+  height: 9px;
+  border: 1px solid #654734;
+  background: #e8c27d;
+  transform: rotate(45deg);
+}
+
+.game-stage[data-stage="drawn"] .fortune-stick,
+.game-stage[data-stage="revealed"] .fortune-stick {
+  opacity: 1;
+  transform: translate(-50%, 0) rotate(7deg);
+}
+
+.game-stage[data-stage="drawn"] .fortune-stick {
+  animation: stick-rise 650ms cubic-bezier(.16, .84, .35, 1.15) both;
+}
+
+.stage-content {
+  position: relative;
+  z-index: 5;
+  min-height: 688px;
+  display: flex;
+  flex-direction: column;
+  padding: 22px clamp(18px, 5vw, 56px) 25px;
+}
+
+.game-stage[data-stage="revealed"] .stage-content {
+  min-height: 898px;
+}
+
+.ritual-progress {
+  width: min(100%, 480px);
+  margin: 0 auto;
+}
+
+.ritual-progress ol {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ritual-progress li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  color: rgb(55 42 36 / 55%);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+}
+
+.ritual-progress li::before {
+  position: absolute;
+  z-index: -1;
+  top: 10px;
+  right: 50%;
+  width: 100%;
+  height: 1px;
+  background: rgb(73 52 41 / 31%);
+  content: "";
+}
+
+.ritual-progress li:first-child::before {
+  display: none;
+}
+
+.ritual-progress li span {
+  display: grid;
+  width: 21px;
+  height: 21px;
+  place-items: center;
+  border: 1px solid rgb(74 53 42 / 42%);
+  border-radius: 50%;
+  background: rgb(250 236 215 / 58%);
+  font-size: 8px;
+}
+
+.ritual-progress li b {
+  font-weight: 500;
+}
+
+.ritual-progress li[aria-current="step"] {
+  color: #512e28;
+  font-weight: 700;
+}
+
+.ritual-progress li[aria-current="step"] span,
+.ritual-progress li[data-complete] span {
+  border-color: var(--red);
+  background: var(--red);
+  color: #fff8ea;
+}
+
+.ritual-progress li[data-complete] {
+  color: #74443a;
+}
+
+.stage-heading {
+  max-width: 680px;
+  margin: 26px auto 0;
+  text-align: center;
+  text-shadow: 0 1px 0 rgb(255 241 217 / 28%);
+}
+
+.stage-overline {
+  margin: 0 0 7px;
+  color: #67443b;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.19em;
+}
+
+.stage-heading h2 {
+  margin: 0;
+  color: #3e302c;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(19px, 2.5vw, 26px);
+  font-weight: 500;
+  letter-spacing: 0.07em;
+  line-height: 1.5;
+}
+
+.stage-description {
+  margin: 6px 0 0;
+  color: #563e37;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 11px;
+  letter-spacing: 0.04em;
+}
+
+.stage-controls {
+  width: min(100%, 510px);
+  margin: auto auto 0;
+  padding: 17px 18px 14px;
+  border: 1px solid rgb(126 89 65 / 30%);
+  border-radius: 4px;
+  background: rgb(251 244 230 / 90%);
+  box-shadow: 0 12px 30px rgb(45 32 27 / 17%);
+  text-align: center;
+  backdrop-filter: blur(8px);
+}
+
+.step-panel {
+  animation: panel-arrive 380ms ease-out both;
+}
+
+.panel-note {
+  margin: 0 0 12px;
+  color: #67564b;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  line-height: 1.6;
+}
+
+.primary-button {
+  min-width: 232px;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 0 22px;
+  border: 1px solid var(--red);
+  border-radius: 2px;
+  background: var(--red);
+  color: #fff8ea;
+  cursor: pointer;
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  transition: background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+.primary-button:hover {
+  background: var(--red-deep);
+  box-shadow: 0 5px 14px rgb(105 48 39 / 20%);
+  transform: translateY(-1px);
+}
+
+.primary-button:active {
+  transform: translateY(1px);
+}
+
+.button-arrow {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.waiting-mark {
+  min-height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.waiting-mark i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--red);
+  animation: waiting-pulse 950ms ease-in-out infinite alternate;
+}
+
+.waiting-mark i:nth-child(2) {
+  animation-delay: 180ms;
+}
+
+.waiting-mark i:nth-child(3) {
+  animation-delay: 360ms;
+}
+
+.stage-status {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  clip-path: inset(50%);
+}
+
+.result-panel {
+  width: min(100%, 600px);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.fortune-paper {
+  overflow: hidden;
+  border: 1px solid #c9b797;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 4px, rgb(95 78 46 / 2%) 5px 6px),
+    var(--paper);
+  box-shadow: 0 24px 70px rgb(37 28 25 / 30%);
+  transform-origin: top center;
+}
+
+.fortune-paper.is-opening .paper-content {
+  animation: paper-unroll 920ms cubic-bezier(.2, .8, .2, 1) both;
+}
+
+.paper-topline,
+.paper-bottomline {
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.1em;
+}
+
+.paper-topline {
+  position: relative;
+  min-height: 45px;
+  border-bottom: 1px solid var(--line);
+}
+
+.paper-seal {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  display: grid;
+  width: 24px;
+  height: 24px;
+  place-items: center;
+  border: 1px solid var(--red);
+  border-radius: 50%;
+  color: var(--red);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 11px;
+  transform: translateX(-50%);
+}
+
+.paper-content {
+  padding: 20px clamp(18px, 5vw, 42px) 16px;
+  transform-origin: top center;
+}
+
+.result-knot {
+  display: block;
+  width: 77px;
+  height: 47px;
+  margin: 0 auto 3px;
+  overflow: visible;
+}
+
+.knot-path {
+  fill: none;
+  stroke: var(--red);
+  stroke-linecap: round;
+  stroke-width: 2;
+  stroke-dasharray: 180;
+  stroke-dashoffset: 180;
+}
+
+.knot-path-back {
+  stroke: var(--gold);
+}
+
+.is-opening .knot-path-back {
+  animation: tie-knot 680ms ease-out forwards;
+}
+
+.is-opening .knot-path-front {
+  animation: tie-knot 680ms 120ms ease-out forwards;
+}
+
+.knot-center {
+  fill: var(--red);
+  opacity: 0;
+  transform: scale(0);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.is-opening .knot-center {
+  animation: knot-center 220ms 570ms ease-out forwards;
+}
+
+.result-kicker {
+  margin: 0;
+  color: var(--red);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 11px;
+  letter-spacing: 0.13em;
+  text-align: center;
+}
+
+.fortune-name {
+  margin: 4px 0 5px;
+  color: var(--red);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: clamp(26px, 5vw, 39px);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.fortune-message {
+  margin: 0 auto 14px;
+  color: #4a4038;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 12px;
+  letter-spacing: 0.03em;
+  line-height: 1.8;
+  text-align: center;
+}
+
+.fortune-details {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  text-align: left;
+}
+
+.fortune-detail {
+  min-height: 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 3px;
+  padding: 7px 11px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+
+.fortune-detail span,
+.lucky-row span {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.fortune-detail strong {
+  color: #392f2a;
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.fortune-action {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 10px 0 0;
+  padding: 8px 11px;
+  border-left: 2px solid var(--gold);
+  background: rgb(184 151 88 / 8%);
+  text-align: left;
+}
+
+.fortune-action span {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+.fortune-action strong {
+  color: var(--red-deep);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-size: 11px;
+  font-weight: 500;
+}
+
+.lucky-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px 2px 1px;
+}
+
+.lucky-row p {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin: 0;
+  text-align: left;
+}
+
+.lucky-row strong {
+  color: var(--red-deep);
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.result-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin-top: 13px;
+}
+
+.share-button {
+  min-height: 42px;
+  font-size: 11px;
+}
+
+.text-button {
+  min-height: 34px;
+  padding: 6px 12px;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.text-button:hover {
+  color: var(--red);
+}
+
+.share-feedback {
+  min-height: 14px;
+  margin: 2px 0 0;
+  color: var(--red-deep);
+  font-size: 10px;
+}
+
+.paper-bottomline {
+  min-height: 34px;
+  justify-content: center;
+  border-top: 1px solid var(--line);
+  font-family: "Yu Mincho", "Hiragino Mincho ProN", serif;
+}
+
+.site-footer {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  padding: 24px 0 30px;
+  color: #bba99a;
+  font-size: 9px;
+  letter-spacing: 0.08em;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@keyframes panel-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bell-sway {
+  0%, 100% { transform: translateX(-50%) rotate(0); }
+  18%, 52% { transform: translateX(-50%) rotate(11deg); }
+  35%, 70% { transform: translateX(-50%) rotate(-9deg); }
+}
+
+@keyframes bell-wave {
+  0% { opacity: 0.7; transform: translate(-50%, 0) scale(0.5); }
+  100% { opacity: 0; transform: translate(-50%, 0) scale(2.2); }
+}
+
+@keyframes box-shake {
+  0%, 100% { transform: translateX(-50%) rotate(0); }
+  12%, 40%, 68% { transform: translateX(calc(-50% - 10px)) rotate(-6deg); }
+  25%, 53%, 81% { transform: translateX(calc(-50% + 10px)) rotate(6deg); }
+}
+
+@keyframes stick-rise {
+  0% { opacity: 0; transform: translate(-50%, 120px) rotate(7deg); }
+  70% { opacity: 1; transform: translate(-50%, -8px) rotate(-4deg); }
+  100% { opacity: 1; transform: translate(-50%, 0) rotate(7deg); }
+}
+
+@keyframes paper-unroll {
+  0% { opacity: 0.35; transform: scaleY(0.08); }
+  62% { opacity: 1; transform: scaleY(1.035); }
+  100% { opacity: 1; transform: scaleY(1); }
+}
+
+@keyframes tie-knot {
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes knot-center {
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes glow-breathe {
+  from { opacity: 0.55; transform: translateX(-50%) scale(0.88); }
+  to { opacity: 1; transform: translateX(-50%) scale(1.12); }
+}
+
+@keyframes lantern-glow {
+  from { opacity: 0.78; filter: brightness(0.9); }
+  to { opacity: 1; filter: brightness(1.12); }
+}
+
+@keyframes petal-fall {
+  0% { opacity: 0; transform: translate3d(0, -20px, 0) rotate(0); }
+  10% { opacity: 0.8; }
+  75% { opacity: 0.75; }
+  100% { opacity: 0; transform: translate3d(80px, 620px, 0) rotate(460deg); }
+}
+
+@keyframes waiting-pulse {
+  from { opacity: 0.3; transform: translateY(1px) scale(0.78); }
+  to { opacity: 1; transform: translateY(-2px) scale(1); }
+}
+
+@media (max-width: 700px) {
+  .page-shell {
+    width: min(100% - 30px, 540px);
+  }
+
+  .site-header {
+    min-height: 68px;
+  }
+
+  .intro {
+    padding: 37px 0 25px;
+  }
+
+  .intro-copy {
+    font-size: 11px;
+  }
+
+  .game-stage {
+    min-height: 690px;
+  }
+
+  .game-stage[data-stage="revealed"] {
+    min-height: 850px;
+  }
+
+  .stage-content {
+    min-height: 688px;
+    padding: 19px 14px 18px;
+  }
+
+  .game-stage[data-stage="revealed"] .stage-content {
+    min-height: 848px;
+  }
+
+  .stage-heading {
+    margin-top: 22px;
+  }
+
+  .stage-heading h2 {
+    font-size: 20px;
+  }
+
+  .stage-description {
+    font-size: 10px;
+  }
+
+  .stage-controls {
+    padding: 15px 12px 12px;
+  }
+
+  .lantern {
+    top: 40%;
+    transform: scale(0.78);
+  }
+
+  .lantern-left {
+    left: 4%;
+  }
+
+  .lantern-right {
+    right: 4%;
+  }
+
+  .fortune-box {
+    bottom: 174px;
+    transform: translateX(-50%) scale(0.9);
+  }
+
+  .game-stage[data-stage="shaking"] .fortune-box {
+    animation-name: box-shake-mobile;
+  }
+
+  .fortune-stick {
+    bottom: 244px;
+  }
+
+  .paper-content {
+    padding: 16px 14px 12px;
+  }
+
+  .fortune-name {
+    font-size: clamp(24px, 7.5vw, 36px);
+  }
+
+  .fortune-detail {
+    padding-right: 7px;
+    padding-left: 8px;
+  }
+}
+
+@keyframes box-shake-mobile {
+  0%, 100% { transform: translateX(-50%) scale(0.9) rotate(0); }
+  12%, 40%, 68% { transform: translateX(calc(-50% - 8px)) scale(0.9) rotate(-6deg); }
+  25%, 53%, 81% { transform: translateX(calc(-50% + 8px)) scale(0.9) rotate(6deg); }
+}
+
+@media (max-width: 390px) {
+  .page-shell {
+    width: min(100% - 22px, 540px);
+  }
+
+  .edition {
+    font-size: 8px;
+  }
+
+  .game-stage {
+    min-height: 670px;
+  }
+
+  .stage-content {
+    min-height: 668px;
+  }
+
+  .stage-controls {
+    padding-right: 8px;
+    padding-left: 8px;
+  }
+
+  .primary-button {
+    min-width: 214px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
